@@ -1,0 +1,128 @@
+version: v0.4
+
+project:
+  name: "A sharp difference threshold for generalized Sidon subsets of symmetric sets"
+  description: "For a finite set F of integers with F = s - F and every positive difference occurring at most 2g+1 times, Lean 4 proofs that for g >= 1 the largest B2[g] subset of F (at most g unordered representations of every sum, a diagonal counted once) has min(|F|, |F|/2 + g) elements, and that the same formula holds for the largest B2[g] subset of any fiber A ∩ (s - A) of a set A with the same difference cap. The asymptotic construction at difference cap 2g+2 (Theorem 1.2) and the cap-four example are written proofs and are not in Lean."
+  authors:
+    - Jamar Johnson
+  responsible_maintainers:
+    - Jamar Johnson
+  license: Apache-2.0
+
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 11B75
+    - 11B30
+
+sources:
+  - title: "A sharp difference threshold for generalized Sidon subsets of symmetric sets"
+    authors:
+      - Jamar Johnson
+    id: https://github.com/alchemist2014/left-to-solve-research/releases/tag/symmetric-extraction-v1
+    type: article
+    relationship: formalizes
+    note: "The author's preprint (December 12, 2026). Theorem 1.1 and its fiber corollary are proved in its Lean 4 development as SymmetricExtraction.optimum and SymmetricExtraction.on_fiber; this repository is the standalone Palomar packaging of that same Lean file, with the definitions and the two statements isolated in Challenge.lean."
+  - title: "Sidon subsets of sets with at most two representations of each difference"
+    authors:
+      - Jamar Johnson
+    id: https://doi.org/10.5281/zenodo.24765948
+    type: paper
+    relationship: background
+    note: "Earlier manuscript credited in the paper: it gives a finite implementation and the Sidon exponent 5/6, and its reflection argument retains one side of a fiber under a small difference cap."
+  - title: "On additive representation functions"
+    authors:
+      - A. Sárközy
+      - V. T. Sós
+    id: https://doi.org/10.1007/978-3-642-60408-9_11
+    type: paper
+    relationship: background
+    note: "Poses the extraction question for sets with at most two representations of each difference; the unrestricted order problem remains open."
+  - title: "On the structure of sets of large doubling"
+    authors:
+      - A. Lewko
+      - M. Lewko
+    id: arXiv:1003.4561
+    type: paper
+    relationship: background
+    note: "Obstructions to positive-density extraction under bounded differences for sets without the symmetry requirement."
+  - title: "The number of Sidon sets and the maximum size of Sidon sets contained in a sparse random set of integers"
+    authors:
+      - Y. Kohayakawa
+      - S. J. Lee
+      - V. Rödl
+      - W. Samotij
+    id: https://doi.org/10.1002/rsa.20496
+    type: paper
+    relationship: background
+    note: "Sparse random Sidon theorem used for the g = 1 estimate of Theorem 1.2 (written proof, not in Lean)."
+  - title: "Hypergraph containers"
+    authors:
+      - D. Saxton
+      - A. Thomason
+    id: arXiv:1204.6595
+    type: paper
+    relationship: background
+    note: "Container method used for the quantitative estimate in Theorem 1.2 (written proof, not in Lean)."
+
+status:
+  scope: "Complete proofs of the two listed statements (Theorem 1.1 and its fiber corollary); no sorry in the Solution. Theorem 1.2 (symmetric sets at difference cap 2g+2 with alpha_g(F) = o(n), and the g = 1 bound O(n^(5/6) (log n)^(1/6))) and the cap-four example are written arguments with finite checks outside Lean."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: "SymmetricExtraction.optimum"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SymmetricExtraction.on_fiber"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - "OpenAI Codex (GPT-6)"
+      framework: "OpenAI Codex"
+      tool_setup: "OpenAI Codex with Lean 4 and Mathlib; the Lean kernel checked the proofs."
+      notes: "The proofs and their Lean formalization were produced by OpenAI Codex (GPT-6), directed by Jamar Johnson (GitHub alchemist2014), 2026-12-12."
+  notes: "One automated system wrote the proof; the author directed the work; the Lean build and the axioms were checked by automated tools."
+
+fidelity:
+  divergences: "None in the statements: the definitions fiber, half and starts are copied verbatim from the source Lean file, and the Challenge statements are those of SymmetricExtraction.optimum and SymmetricExtraction.on_fiber. The Solution is the source file (written for Lean 4.33.1 and Mathlib 0df444a) unchanged except for the toolchain port to Lean 4.37.1 and Mathlib v4.37.1, which needed no change in this file. Theorem 1.2 is not formalized."
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: "Not yet reviewed by a separate helper or by a human. Challenge.lean and Solution.lean were compiled with Lean 4.37.1 and Mathlib v4.37.1; the kernel accepted the proofs, and the axioms were read from the Solution. No human review was performed."
+
+alignment:
+  namespace: SymmetricExtraction
+  statements:
+    - source: "Theorem 1.1 (thm:exact) of the paper: alpha_g(F) = min(n, floor(n/2) + g) for F = s - F with d_F(t) <= 2g+1"
+      lean: "SymmetricExtraction.optimum"
+      module: "Solution"
+      status: proved
+      note: "IsGreatest states attainment and the upper bound at once; half B t counts unordered pairs of B with sum t, a diagonal once, so (forall t, (half B t).card <= g) is the B2[g] condition."
+    - source: "Corollary after Theorem 1.1: the same formula in every fiber A ∩ (s - A)"
+      lean: "SymmetricExtraction.on_fiber"
+      module: "Solution"
+      status: proved
+      note: "Stated for the fiber A ∩ (s - A); the Challenge states the same proposition with a sorry."
+    - source: "Theorem 1.2 (thm:upper): symmetric sets at cap 2g+2 with alpha_g(F) <<_g n^(1-1/(l(2l-1))) (log n)^(1-(l-1)/(l(2l-1)))"
+      lean: ""
+      module: ""
+      status: not-formalized
+      note: "Written proof with finite checks outside Lean; not part of this repository."
+
+acknowledgements: "The sources credited in the paper: the earlier bounded-difference manuscript, Lewko-Lewko, Saxton-Thomason, Kohayakawa-Lee-Rödl-Samotij, Cilleruelo-Tesoro, Duke-Lefmann-Rödl, Spiegel, and the Sárközy-Sós problem."
