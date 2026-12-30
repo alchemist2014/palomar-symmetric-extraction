@@ -104,7 +104,7 @@ fidelity:
 review:
   status: "unchecked"
   reviewers: []
-  notes: "Not yet reviewed by a separate helper or by a human. Challenge.lean and Solution.lean were compiled with Lean 4.37.1 and Mathlib v4.37.1; the kernel accepted the proofs, and the axioms were read from the Solution. No human review was performed."
+  notes: 'Status unchecked: no human review and no formal sign-off. A separate statement check compared the Challenge statements with the paper and reported PASS (Theorem 1.1 and its fiber corollary match word for word). Challenge.lean and Solution.lean compile with Lean 4.37.1 and Mathlib v4.37.1, and the Palomar preflight run passed with 0 errors and 0 warnings (con-ron and nanoda kernels accepted the Solution).'
 
 alignment:
   namespace: SymmetricExtraction
