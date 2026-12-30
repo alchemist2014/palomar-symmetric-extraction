@@ -30,3 +30,5 @@ The proofs and their Lean formalization were produced by OpenAI Codex (GPT-6), d
 Jamar Johnson (GitHub alchemist2014), 2026-12-12.
 The author directed the work; the Lean build and the axioms were checked by automated tools.
 Correctness rests on the Lean kernel check, not on the model.
+
+Paper: https://alchemist2014.github.io/papers/a-sharp-difference-threshold-for-generalized-sidon-subsets-of/ (DOI: https://doi.org/10.5281/zenodo.25128415)
