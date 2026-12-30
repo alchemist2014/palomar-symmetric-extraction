@@ -2,7 +2,7 @@ version: v0.4
 
 project:
   name: "A sharp difference threshold for generalized Sidon subsets of symmetric sets"
-  description: "For a finite set F of integers with F = s - F and every positive difference occurring at most 2g+1 times, Lean 4 proofs that for g >= 1 the largest B2[g] subset of F (at most g unordered representations of every sum, a diagonal counted once) has min(|F|, |F|/2 + g) elements, and that the same formula holds for the largest B2[g] subset of any fiber A ∩ (s - A) of a set A with the same difference cap. The asymptotic construction at difference cap 2g+2 (Theorem 1.2) and the cap-four example are written proofs and are not in Lean."
+  description: "For a finite set F of integers with F = s - F and every positive difference occurring at most 2g+1 times, Lean 4 proofs that for g >= 1 the largest B2[g] subset of F (at most g unordered representations of every sum, a diagonal counted once) has min(|F|, |F|/2 + g) elements, and that the same formula holds for the largest B2[g] subset of any fiber A ∩ (s - A) of a set A with the same difference cap. The asymptotic construction at difference cap 2g+2 (Theorem 1.2), the comparison lower bound of Section 4 and the paper's cap-four example are written proofs and are not in Lean."
   authors:
     - Jamar Johnson
   responsible_maintainers:
